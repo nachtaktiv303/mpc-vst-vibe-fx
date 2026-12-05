@@ -1,0 +1,92 @@
+{
+  "kit": "cyan",
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "FRONT",
+      "controls": [
+        {
+          "param": "Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "REVERB",
+      "controls": [
+        {
+          "param": "Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Damping",
+          "widget": "knob"
+        },
+        {
+          "param": "Hi-Pass",
+          "widget": "knob"
+        },
+        {
+          "param": "Predelay",
+          "widget": "knob"
+        },
+        {
+          "param": "Rev Send",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "DELAY",
+      "controls": [
+        {
+          "param": "Sync",
+          "widget": "switch",
+          "overlay": "knob"
+        },
+        {
+          "param": "Division",
+          "widget": "knob",
+          "overlay": "knob",
+          "visibleWhen": {
+            "param": "Sync",
+            "choice": "Sync"
+          }
+        },
+        {
+          "param": "Time",
+          "widget": "knob",
+          "visibleWhen": {
+            "param": "Sync",
+            "choice": "Free"
+          }
+        },
+        {
+          "param": "Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Tone",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Dly Send",
+          "widget": "fader"
+        }
+      ]
+    }
+  ]
+}

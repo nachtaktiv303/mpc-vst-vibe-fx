@@ -1,0 +1,28 @@
+{
+  "name": "Vibe FX",
+  "manufacturer": "nachtaktiv303",
+  "version": "1.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "MtFx",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Vibe FX",
+  "knobs": [
+    { "parameter": 8,  "label": "Rev Send" },
+    { "parameter": 12, "label": "Dly Send" },
+    { "parameter": 0,  "label": "Drive" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 4,  "label": "Decay" },
+    { "parameter": 10, "label": "Feedback" },
+    { "parameter": 3,  "label": "Chorus" }
+  ],
+  "file32": "VST/vibe-fx-arm32.so",
+  "file64": "VST/vibe-fx-arm64.so",
+  "description": "Drive, chorus, hall reverb and tape delay in one insert slot.",
+  "author": "nachtaktiv303",
+  "url": "https://github.com/nachtaktiv303/mpc-vst-vibe-fx",
+  "license": "MIT"
+}

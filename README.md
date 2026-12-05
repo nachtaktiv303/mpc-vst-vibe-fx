@@ -1,7 +1,7 @@
 # Vibe FX
 
 **A native Akai MPC OS insert effect — drive, chorus, reverb and tape delay in one slot.**
-Version **0.9** (public preview).
+Version **1.1.0**.
 
 Vibe FX is a VST2 multi-effect that runs **inside MPC OS** — no bridge, no background app. Drop it on
 a track as an insert; it turns with the Q-Links and saves with the project, with its own native MPC
@@ -11,9 +11,7 @@ touchscreen pages.
 to our ears a genuinely *beautiful* space that sits better in a mix than the stock Reverb Pro. That
 tail is the reason Vibe FX exists; the drive, chorus and tape delay are the band around it. 😉
 
-> Built with the [mpc-vst-plugins](https://github.com/sd88me/mpc-vst-plugins) porting kit.
-
-![Drive / Chorus page](preview_0.png)
+> Built with Akai's [MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk).
 
 ## What's in it
 
@@ -31,54 +29,44 @@ IN → DRIVE → CHORUS → (dry) ─┬─→ REVERB × send ─┐
 - **Tape delay** — free or tempo-synced (dotted divisions), bipolar tone (LP ↔ feedback HP),
   feedback with a safety cap, on its own send.
 
-Two touchscreen pages in the Mutable Instruments style — **DRIVE / CHORUS** and **REVERB / DELAY** —
-with a matching Q-Link map.
+Three touchscreen pages — **FRONT** (drive / chorus), **REVERB** and **DELAY** — with a matching Q-Link map.
+On an MPC Sample the effect runs as a Knob FX (Rev Send, Dly Send, Drive; with SHIFT: Decay, Feedback, Chorus).
 
 ![Reverb / Delay page](preview_1.png)
 
 ## Status
 
-**Tested only on the MPC One (1st generation / Gen1).** That is the single device it has run on so
-far. Other Gen1 MPC OS devices (Live, X, Key, Force) run the same `MPC` program and are *expected* to
-behave the same, but this is **unverified** — reports welcome. Gen2 devices are reported to be more
-locked down and are not supported.
+Version 1.1 is the first release built with the official SDK, for both processor families
+(`arm32` for MPC X, Live, Live II, One, Key and Force; `arm64` for MPC Live III, XL and later).
+Earlier versions (0.9, 1.0) were community ports for MPC OS 3.9.x and Gen1 only.
 
 Insert effects receive **no MIDI** on MPC OS, and `ppqPos` resets to 0 on every transport stop, so
-tempo-sync follows the host tempo but there is no "double-stop kills the tail" trick — a single stop
+tempo-sync follows the host tempo but there is no "double-stop kills the tail" trick: a single stop
 simply lets the tail ring out as the input stops.
 
-## Build & install
+See `tested.json` for the devices each version has been verified on.
 
-This port builds with the [mpc-vst-plugins](https://github.com/sd88me/mpc-vst-plugins) kit. Check the
-kit out next to this repo as a sibling named `mpc-vst`, then from this repo's root:
+## Install
+
+Needs **MPC OS 3.10.1 or later**, with **Preferences > Enhancements (Beta) > Enable Enhancements** and
+**External Plugin Support** switched on.
+
+1. Download the zip from the [latest release](../../releases/latest) and unzip it.
+2. Copy the folder `nachtaktiv303 - VST - Vibe FX` into a folder named exactly `VST2 Plugins` at the root
+   of a USB stick, SD card or the internal drive.
+3. The effect appears under **External Plugins** when you add an insert to a track.
+
+## Build
 
 ```sh
-# offline x86 host test (ASan) — always run first
-../mpc-vst/tools/test_port.sh vst/vst.json
-
-# build the ARM .so + skin for the device (needs Docker)
-vst/build.sh
+git clone --recursive https://github.com/nachtaktiv303/mpc-vst-vibe-fx
+cd mpc-vst-vibe-fx
+python3 vendor/mpc-plugin-builder-sdk/tools/build.py .
 ```
 
-`vst/build.sh` finds the kit at `../../mpc-vst` (override with `MPC_VST=...`). Then follow the kit's
-`docs/RELEASING.md` to package the release zip + installer. The compiled `.so` is device-specific and
-is **not** checked in.
-
-### Devices with a read-only `/sdcard` or an exfat (noexec) SD card
-
-Some modded units (certain Hakai / MockbaMod MPC One setups) mount `/sdcard` read-only and only read
-plugin skins from the exfat SD card (`/media/MPCONE/Synths`, mounted `noexec`) and the firmware. On
-those the portable installer can't place an executable `.so` where MPC would load it, so install by
-hand with a **split layout** instead:
-
-1. Copy `portable/nachtaktiv303 - VST - Vibe FX/Plugin Skins/` (and `version.xml`) to the SD `Synths`
-   folder, e.g. `/media/MPCONE/Synths/nachtaktiv303 - VST - Vibe FX/`.
-2. Copy `mpc_fx.so` to an **executable** path such as `/data/vst/`.
-3. Add this line inside `<VALUE name="pluginList-arm"><KNOWNPLUGINS>` in `MPC.settings` (MPC stopped),
-   with `file=` pointing at the executable `.so`:
-   `<PLUGIN name="Vibe FX" descriptiveName="Vibe FX" format="VST" category="Effect" manufacturer="nachtaktiv303" version="1.0" file="/data/vst/mpc_fx.so" uid="4d744678" isInstrument="0" numInputs="2" numOutputs="2" isShell="0"/>`
-4. Restart MPC. (A different SD card doesn't change this — exfat is always `noexec`; it's the device's
-   storage layout, not the card.)
+The build downloads the Zig cross compiler on first use and writes
+`build/nachtaktiv303 - VST - Vibe FX/` (both `.so` files, skins, `plugin.json`). The SDK's host
+simulator checks the plugin before the build finishes.
 
 ## Credits & licence
 
