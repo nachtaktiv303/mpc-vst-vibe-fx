@@ -1,0 +1,53 @@
+{
+  "pages": {
+    "REV/DLY": [
+      {
+        "title": "Reverb (Send)",
+        "rows": [
+          0,
+          1
+        ],
+        "style": "divider"
+      },
+      {
+        "title": "Delay (Send)",
+        "rows": [
+          2,
+          3
+        ],
+        "style": "divider"
+      }
+    ],
+    "DRV/CHO": [
+      {
+        "title": "Drive",
+        "rows": [
+          0
+        ],
+        "style": "divider"
+      },
+      {
+        "title": "Chorus",
+        "rows": [
+          1
+        ],
+        "style": "divider"
+      }
+    ]
+  },
+  "colours": {
+    "seg_on": "ff0b97a8",
+    "seg_on_line": "ff07616c",
+    "brand": "ff1c1c1c"
+  },
+  "brand": "Vibe FX",
+  "band": {
+    "height": 15,
+    "ink": "ff1c1c1c",
+    "paper": "ffececec",
+    "titleGap": [
+      572,
+      708
+    ]
+  }
+}

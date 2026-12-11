@@ -4,6 +4,18 @@ Working notes, written 2026-12-05 so the work can continue on any computer. They
 [Vibe FX](https://github.com/nachtaktiv303/mpc-vst-vibe-fx), [Dub Station](https://github.com/nachtaktiv303/mpc-vst-dub-station)
 and [Mutable Vibe](https://github.com/nachtaktiv303/mpc-vst-mutable-vibe).
 
+## Update 2026-12-11 (replaces older statements below where they differ)
+- Tested by the author on a Live III (Gen2). Gen1 (arm32) builds are untested.
+- Each repo has hand-styled skins: `skin.json` + `tools/mpcskin.py` generate `skins/`, which is committed and copied verbatim
+  by the SDK build. After changing `ui.json`, `skin.json` or parameters: `build.py .`, then
+  `python3 tools/mpcskin.py --sdk vendor/mpc-plugin-builder-sdk --params build/params.json --ui ui.json --skin skin.json --out skins`
+  (needs Pillow; fonts are taken from macOS), then `build.py .` again.
+- The MPC did not show free text labels (headings, brand), so they are part of the background pictures.
+- All delays use one Division choice whose first entry is "Free" (no Sync switch). Parameter lists changed for this.
+- Mutable Vibe: drive and chorus now sit before reverb and delay; Polyphony shows for Rings models only, LPG Decay for
+  Plaits only.
+- Dub Station: Panic drops back after 0.4 s; "Saturation" is now "Dly Sat".
+
 ## Why
 Akai opened the platform with MPC OS 3.10.1 and the [MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
 (MIT). The plugins were community ports (Open MPC wrapper) that only had a 32-bit ARM build, so they ran on Gen1 only. The goal:

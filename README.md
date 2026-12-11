@@ -26,10 +26,10 @@ IN → DRIVE → CHORUS → (dry) ─┬─→ REVERB × send ─┐
 - **Chorus** — Juno-style stereo BBD chorus (rate / depth / mix).
 - **Reverb** — the centrepiece: a beautiful custom FDN hall (decay, damping, high-pass, pre-delay) on
   its own send, voiced to outshine the stock Reverb Pro.
-- **Tape delay** — free or tempo-synced (dotted divisions), bipolar tone (LP ↔ feedback HP),
+- **Tape delay** — one Division selector (Free, or a tempo-synced note value incl. dotted), bipolar tone (LP ↔ feedback HP),
   feedback with a safety cap, on its own send.
 
-Three touchscreen pages — **FRONT** (drive / chorus), **REVERB** and **DELAY** — with a matching Q-Link map.
+Two touchscreen pages — **REV/DLY** (reverb and delay) and **DRV/CHO** (drive and chorus) — with a matching Q-Link map.
 On an MPC Sample the effect runs as a Knob FX (Rev Send, Dly Send, Drive; with SHIFT: Decay, Feedback, Chorus).
 
 ![Reverb / Delay page](preview_1.png)

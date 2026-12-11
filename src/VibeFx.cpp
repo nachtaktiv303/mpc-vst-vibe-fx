@@ -31,7 +31,7 @@ enum Params
 {
     kDrive = 0, kChorusRate, kChorusDepth, kChorusMix,
     kReverbDecay, kReverbDamping, kReverbHipass, kReverbPredelay, kReverbSend,
-    kDelayTime, kDelayFeedback, kDelayTone, kDelaySend, kDelaySync, kDelayDiv,
+    kDelayTime, kDelayFeedback, kDelayTone, kDelaySend, kDelayDiv,
     kNumParams
 };
 
@@ -96,8 +96,7 @@ public:
         addParam(floatParam("delayFeedback",  "Feedback", 0.0f, 100.0f, 40.0f, "%", 0));
         addParam(floatParam("delayTone",      "Tone",  -100.0f, 100.0f,  0.0f, "", 0));   // <0 dark (LP), >0 feedback HP
         addParam(floatParam("delaySend",      "Dly Send", 0.0f, 100.0f,  0.0f, "%", 0));
-        addParam(choiceParam("delaySync",     "Sync", {"Free", "Sync"}, 1));
-        addParam(choiceParam("delayDiv",      "Division", {"1/16", "1/8", "1/8.", "1/4", "1/4.", "1/2", "1"}, 3));
+        addParam(choiceParam("delayDiv",      "Division", {"Free", "1/16", "1/8", "1/8.", "1/4", "1/4.", "1/2", "1"}, 3));
         if (numParams() != kNumParams) mpc::log("VibeFx: parameter count mismatch");
     }
 
@@ -203,8 +202,9 @@ private:
         }
 
         // delay time: tempo-synced from the host BPM, or the free ms value
-        float ms = getInt(kDelaySync) == 1
-            ? mpc::dsp::beatsToSeconds(kDivBeats[getInt(kDelayDiv)], bpm) * 1000.0f
+        const int division = getInt(kDelayDiv);   // 0 = free (the Time knob), 1..7 = tempo divisions
+        float ms = division > 0
+            ? mpc::dsp::beatsToSeconds(kDivBeats[division - 1], bpm) * 1000.0f
             : get(kDelayTime);
         ms = ms < 10.0f ? 10.0f : (ms > 2000.0f ? 2000.0f : ms);
         if (std::fabs(ms - delayMs_) > 0.01f) { delay_set_time_ms(delay_, ms); delayMs_ = ms; }
