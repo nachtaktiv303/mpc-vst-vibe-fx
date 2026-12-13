@@ -4,8 +4,7 @@
 Version **1.2** (Gen1 and Gen2).
 
 Vibe FX is a VST2 multi-effect that runs **inside MPC OS** — no bridge, no background app. Drop it on
-a track as an insert; it turns with the Q-Links and saves with the project, with its own native MPC
-touchscreen pages.
+a track as an insert; it saves with the project, with its own native MPC pages.
 
 **The real star here is the reverb.** It's a lush, custom FDN hall tuned for depth and musicality —
 to our ears a genuinely *beautiful* space that sits better in a mix than the stock Reverb Pro. That
@@ -31,8 +30,7 @@ IN → DRIVE → CHORUS → (dry) ─┬─→ REVERB × send ─┐
 - **Tape delay** — free or tempo-synced (dotted divisions), bipolar tone (LP ↔ feedback HP),
   feedback with a safety cap, on its own send.
 
-Two touchscreen pages in the Mutable Instruments style — **DRIVE / CHORUS** and **REVERB / DELAY** —
-with a matching Q-Link map. (Delay sync and division are touch-only, not on the Q-Links.)
+Two pages in the Mutable Instruments style — **DRIVE / CHORUS** and **REVERB / DELAY**.
 
 ![Drive / Chorus page](screenshots/vibe-fx_p1.png)
 

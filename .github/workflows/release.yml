@@ -30,7 +30,7 @@ jobs:
       vst_dir: vst
       build: vst/build.sh
       host_test: '"$MPC_VST/tools/test_port.sh" vst/vst.json'
-      about: "Drive, chorus, hall reverb and tape delay in one insert slot, with a touchscreen skin and Q-Links."
+      about: "Drive, chorus, hall reverb and tape delay in one insert slot."
       plugin_id: vibe-fx
       license: MIT
       dry_run: ${{ inputs.dry_run }}

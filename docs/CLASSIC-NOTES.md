@@ -1,7 +1,6 @@
 # Classic line (1.2.x): the original skin and engine, now with a Gen2 build
 
-The SDK port (Akai's MPC Plugin SDK, 1.1.0) lives on the branch `sdk-port`; it was never published. This line keeps the original
-open-mpc wrapper build, the original look and adds an aarch64 build for Gen2 (`targets` in `vst/vst.json`).
+This line keeps the original open-mpc wrapper build and look and adds an aarch64 build for Gen2 (`targets` in `vst/vst.json`).
 
 - Source: tag `vibe-fx-vst-v1.0.0` plus the Gen2 target, version 1.2, a release workflow and screenshots.
 - Wrapper: `nachtaktiv303/mpc-vst-plugins`, branch `classic-wrapper-fix` = open-mpc `10ffa294` plus one commit that reports the value a
