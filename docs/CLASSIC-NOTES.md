@@ -6,7 +6,7 @@ open-mpc wrapper build, the original look and adds an aarch64 build for Gen2 (`t
 - Source: tag `vibe-fx-vst-v1.0.0` plus the Gen2 target, version 1.2, a release workflow and screenshots.
 - Wrapper: `nachtaktiv303/mpc-vst-plugins`, branch `classic-wrapper-fix` = open-mpc `10ffa294` plus one commit that reports the value a
   Q-Link nudge settled on back to the host (option and whole-number params). Without it MPC's Q-Link display lags one step behind.
-  Pin = `62f08a4021f271b4cf97ae1ad31bdf2ce44a0f04` (in `.github/workflows/release.yml`); push the branch before running the workflow.
+  Pin = `d976bbbfc191c0bd701f7130f615f72c2923b6dc` (in `.github/workflows/release.yml`); push the branch before running the workflow.
 - Delay sync and division are touch-only: the popup does not work on Q-Links (see `vst/layout.conf`).
 - Checked on an MPC Live III (Gen2, MPC OS 3.10.1) with a local aarch64 build (zig, no Docker). Gen2 plugins are installed as a folder
   in `<drive>/VST2 Plugins/` (`plugin.json` + `.so` + `Plugin Skins/`); stop the MPC program before replacing a loaded `.so`
