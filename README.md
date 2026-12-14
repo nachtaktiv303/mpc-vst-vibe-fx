@@ -1,5 +1,7 @@
 # Vibe FX
 
+![Vibe FX](screenshots/vibe-fx_title.png)
+
 **A native Akai MPC OS insert effect — drive, chorus, reverb and tape delay in one slot.**
 Version **1.2** (Gen1 and Gen2).
 
